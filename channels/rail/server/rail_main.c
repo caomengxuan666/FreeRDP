@@ -1580,8 +1580,14 @@ static UINT rail_server_read_pdu_header(wStream* s, UINT16* pOrderType, UINT16* 
 	return CHANNEL_RC_OK;
 }
 
-static UINT rail_server_handle_message_completed(RailServerContext* context, wStream* s,
-                                                 UINT16 orderType, UINT16 orderLength)
+#if !defined(BUILD_TESTING_INTERNAL)
+static
+#else
+FREERDP_LOCAL
+#endif
+    UINT
+    rail_server_handle_message_completed(RailServerContext* context, wStream* s, UINT16 orderType,
+                                         UINT16 orderLength)
 {
 	{
 		char buffer[128] = WINPR_C_ARRAY_INIT;
