@@ -69,6 +69,15 @@ FREERDP_LOCAL BOOL license_server_configure(rdpLicense* license);
 WINPR_ATTR_NODISCARD
 FREERDP_LOCAL BOOL license_server_send_request(rdpLicense* license);
 
+WINPR_ATTR_NODISCARD
+FREERDP_LOCAL BOOL license_read_license_request_packet(rdpLicense* license, wStream* s);
+
+WINPR_ATTR_NODISCARD
+FREERDP_LOCAL BOOL license_read_license_info(rdpLicense* license, wStream* s);
+
+WINPR_ATTR_NODISCARD
+FREERDP_LOCAL BOOL license_read_new_license_request_packet(rdpLicense* license, wStream* s);
+
 FREERDP_LOCAL void license_free(rdpLicense* license);
 
 WINPR_ATTR_MALLOC(license_free, 1)
